@@ -440,8 +440,18 @@ header, .site-actions, .day-title, .card, footer {            opacity: 0;
 .day-title:nth-of-type(1) { animation-delay: 0.55s; }
 footer { animation-delay: 1.45s; }
     
-    .mark {width:74px;height:76px;background:white url("brand.jpg") no-repeat;background-size:864px auto;border-radius:12px;mix-blend-mode:multiply}
-    .bidayah {background-position:-708px -8px}
+    .mark {width:74px;height:76px;background:white;border-radius:12px;mix-blend-mode:multiply}
+    .bidayah {
+        /* Preserve the original Arabic lockup and tint only its dots. */
+        background:
+          linear-gradient(white,white) center bottom / 100% 5px no-repeat,
+          url("bidayah-8166c300.webp") center -1px / 85px 85px no-repeat,
+          radial-gradient(ellipse 4px 6px at 14px 43px, #b59032 94%, transparent),
+          radial-gradient(ellipse 6px 3.2px at 34.6px 58px, #b59032 94%, transparent),
+          radial-gradient(ellipse 3.4px 3.2px at 60.3px 58.4px, #b59032 94%, transparent),
+          #414921;
+        background-blend-mode:normal,lighten,normal,normal,normal;
+    }
     .mosque {display:block;background:none;object-fit:contain;object-position:center;transform:translate(1px,-0.5px)}
     header {padding:8px 0 0;margin-bottom:23px}
     .logos-container {margin-bottom:10px}
