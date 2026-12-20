@@ -1,0 +1,10 @@
+{
+  "name": "bidayahseminar",
+  "private": true,
+  "type": "module",
+  "description": "Static site + certificate function (/shahada)",
+  "dependencies": {
+    "harfbuzzjs": "1.6.4",
+    "pdf-lib": "1.17.1"
+  }
+}

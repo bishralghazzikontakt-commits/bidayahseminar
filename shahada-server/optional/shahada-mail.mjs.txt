@@ -1,0 +1,78 @@
+// معطّل حالياً (email.enabled=false). لتفعيله: انقل الملف إلى netlify/functions/shahada-mail.mjs وأضف @netlify/blobs إلى package.json.
+// ويحتاج دالة store() التالية في common.mjs:
+/*
+// مخزن صغير لمنع التكرار: Netlify Blobs في الموقع، وذاكرة مؤقتة في التجربة المحلية
+let mem;
+export async function store() {
+  if (process.env.SHAHADA_MEMORY_STORE) { mem ??= new Map(); return { get: async (k) => mem.get(k) ?? null, set: async (k, v) => { mem.set(k, v); } }; }
+  const { getStore } = await import('@netlify/blobs'); const s = getStore({ name: 'shahada-mail', consistency: 'strong' });
+  return { get: (k) => s.get(k, { type: 'json' }), set: (k, v) => s.setJSON(k, v) };
+}
+*/
+// POST /api/shahada/mail {token}  →  يرسل نسخة الشهادة عبر Brevo. لا ينجح إلا بعد تأكيد مزوّد البريد.
+// يمنع التكرار: الرمز الواحد يُرسَل مرة واحدة ناجحة فقط، وبحدّ أقصى 3 محاولات؛ والعنوان الواحد بحدّ أقصى 5 رسائل يومياً.
+import { loadConfig, buildPdf } from '../../shahada-server/lib/certificate.mjs';
+import { json, verify, hash, readBody, store, berlinNow } from '../../shahada-server/lib/common.mjs';
+const cfg = loadConfig();
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function html(E) {
+  const p = (a, dir) => a.map((l) => `<p style="margin:0 0 10px">${esc(l)}</p>`).join('');
+  return `<!doctype html><html><body style="margin:0;background:#FBF8F0;font-family:Arial,Helvetica,sans-serif;color:#122739">
+<div style="max-width:560px;margin:0 auto;padding:28px 22px">
+<div style="border:1px solid #D6B76A;border-radius:14px;background:#fff;padding:22px">
+<div dir="rtl" style="text-align:right;font-size:16px;line-height:1.8">${p(E.bodyAr)}</div>
+<hr style="border:0;border-top:1px solid #E7DAB4;margin:16px 0">
+<div dir="ltr" style="text-align:left;font-size:15px;line-height:1.7">${p(E.bodyDe)}</div>
+</div><p style="text-align:center;color:#46512A;font-size:13px;margin-top:14px">${esc(E.signature)}</p></div></body></html>`;
+}
+const text = (E) => [...E.bodyAr, '', ...E.bodyDe, '', E.signature].join('\n');
+
+export default async (req) => {
+  if (req.method !== 'POST') return json({ error: 'method' }, 405);
+  if (!cfg.email?.enabled) return json({ status: 'error', error: 'disabled' }, 404);
+  const KEY = process.env.BREVO_API_KEY, FROM = process.env.MAIL_FROM;
+  if (!KEY || !FROM) return json({ status: 'error', error: 'not-configured' }, 503);
+  const b = await readBody(req, 3000); const d = b && verify(b.token);
+  if (!d) return json({ status: 'error', error: 'token' }, 400);
+
+  const st = await store();
+  const k = 't-' + hash(b.token), day = berlinNow().slice(0, 10), ek = 'e-' + hash(d.e.toLowerCase() + '|' + day);
+  const rec = (await st.get(k)) || { tries: 0, sent: false };
+  if (rec.sent) return json({ status: 'sent', already: true });
+  if (rec.tries >= 3) return json({ status: 'limit' }, 429);
+  const perMail = (await st.get(ek)) || { n: 0 };
+  if (perMail.n >= 5) return json({ status: 'limit' }, 429);
+  rec.tries++; await st.set(k, rec);
+
+  const pdf = await buildPdf(cfg, d.n, d.t);
+  const E = cfg.email;
+  const payload = {
+    sender: { name: E.senderName, email: FROM },
+    to: [{ email: d.e }],
+    ...(process.env.MAIL_REPLY_TO ? { replyTo: { email: process.env.MAIL_REPLY_TO } } : {}),
+    subject: E.subject, htmlContent: html(E), textContent: text(E),
+    attachment: [{ name: cfg.fileName, content: Buffer.from(pdf).toString('base64') }],
+    tags: ['shahada']
+  };
+  const API = process.env.BREVO_API_URL || 'https://api.brevo.com/v3/smtp/email';
+  for (let i = 0; i < 3; i++) {
+    try {
+      const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 6000);
+      const r = await fetch(API, { method: 'POST', signal: ctl.signal, headers: { 'api-key': KEY, 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(payload) });
+      clearTimeout(to);
+      if (r.status === 201 || r.status === 200) {
+        const j = await r.json().catch(() => ({}));
+        if (j.messageId || j.messageIds) {
+          rec.sent = true; await st.set(k, rec); perMail.n++; await st.set(ek, perMail);
+          return json({ status: 'sent' });
+        }
+      }
+      if (r.status < 500 && r.status !== 429) { console.error('brevo', r.status, (await r.text()).slice(0, 300)); break; }
+    } catch (e) { console.error('brevo-net', e.name); }
+    await sleep(600 * (i + 1));
+  }
+  return json({ status: 'error' }, 502);
+};
+export const config = { path: '/api/shahada/mail' };

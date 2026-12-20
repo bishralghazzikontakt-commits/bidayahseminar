@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<title>شهادة حضور</title>
+<style>
+@font-face{font-family:Amiri;src:url(fonts/Amiri-Regular.woff2);font-weight:400}
+@font-face{font-family:Amiri;src:url(fonts/Amiri-Bold.woff2);font-weight:700}
+@font-face{font-family:Ruqaa;src:url(fonts/ArefRuqaa-Bold.woff2);font-weight:700}
+@page{size:297mm 210mm;margin:0}
+:root{--navy:#122739;--olive:#46512A;--gold:#B49236;--gold2:#D6B76A;--paper:#FBF8F0;--red:#8E2F25}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:297mm;height:210mm;overflow:hidden;background:var(--paper)}
+body{position:relative;font-family:Amiri,serif;color:var(--navy);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#frame{position:absolute;inset:0}
+.page{position:absolute;left:30mm;right:30mm;top:22mm;bottom:21mm;display:flex;flex-direction:column}
+.head{text-align:center}
+.bism{font-size:12pt;color:var(--gold);font-weight:700}
+.title{font-family:Ruqaa,serif;font-weight:700;font-size:44pt;line-height:1.1;color:var(--olive)}
+.orn{display:flex;align-items:center;justify-content:center;gap:2.2mm;margin-top:.5mm}
+.orn i{display:block;width:30mm;height:.35mm;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn i:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.orn b{display:block;width:2.2mm;height:2.2mm;background:var(--gold);transform:rotate(45deg)}
+.body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:1.4mm;text-align:justify;text-align-last:right;font-size:15.5pt;line-height:1.9}
+.nm{display:flex;align-items:baseline;gap:3mm;white-space:nowrap}
+.nm .l{color:var(--gold);font-weight:700;flex:none}
+.nm .n{text-align:right;text-align-last:right;font-weight:700;font-size:22pt;color:var(--navy);unicode-bidi:isolate;white-space:nowrap}
+.k{color:var(--gold);font-weight:700}
+.sh{color:var(--red);font-weight:700}
+.tx{font-weight:700;color:var(--olive)}
+.tx .sep{color:var(--gold);margin:0 1.6mm}
+.foot{display:grid;grid-template-columns:1fr 1.25fr 1fr;align-items:end;margin-top:2mm}
+.sig,.stamp{display:flex;flex-direction:column;align-items:center;text-align:center}
+.sig img{height:16mm;display:block;margin-bottom:-1mm}
+.sig .rl{font-size:10.5pt;color:var(--red);font-weight:700;border-top:.3mm solid rgba(180,146,54,.8);padding-top:1mm;width:56mm}
+.sig .nmx{font-size:11pt;color:var(--red);font-weight:700}
+.mid{text-align:center;padding-bottom:1mm}
+.date{font-size:12.5pt;color:var(--navy)}
+.date b{color:var(--olive)}
+.note{font-size:9.5pt;color:#6c6f68;margin-top:1mm}
+.stamp img{width:34mm;display:block}
+.stamp .ln{font-size:10.5pt;color:var(--olive);font-weight:700;margin-top:.8mm}
+</style></head>
+<body>
+<svg id="frame" viewBox="0 0 297 210" preserveAspectRatio="none"></svg>
+<div class="page">
+  <div class="head">
+    <div class="bism" id="bism"></div>
+    <div class="title" id="title"></div>
+    <div class="orn"><i></i><b></b><i></i></div>
+  </div>
+  <div class="body" id="body">
+    <div id="opening"></div>
+    <div class="nm" id="nmRow"><span class="l" id="nameLabel"></span><i id="bl" style="display:inline-block;width:0;height:0;vertical-align:baseline"></i><span class="n" id="name"></span></div>
+    <div id="attended"></div>
+    <div><span class="k" id="textsLabel"></span> <span class="tx" id="texts"></span></div>
+    <div id="advice"></div>
+  </div>
+  <div class="foot">
+    <div class="sig" id="sigBlock"><img id="sig" src="assets/signature.png" alt=""><div class="rl" id="role"></div><div class="nmx" id="sheikh"></div></div>
+    <div class="mid"><div class="date" id="date"></div><div class="note" id="note"></div></div>
+    <div class="stamp" id="stampBlock"><img src="assets/stamp.png" alt=""><div class="ln" id="stampLbl"></div></div>
+  </div>
+</div>
+<script src="config.js"></script>
+<script>
+(function(){
+/* ---------- الإطار الهندسي ---------- */
+const s=document.getElementById('frame'), G='#B49236', G2='#D6B76A', W=297, H=210;
+let h='';
+/* نقش خافت يتلاشى نحو الوسط — نجوم متجهة بشفافية متدرجة (بلا تدرّج شفاف حتى لا يتحوّل إلى صورة نقطية في PDF) */
+for(let y=25;y<=H-25+.1;y+=14)for(let x=25;x<=W-25+.1;x+=14){
+  const dx=(x-W/2)/(W*.6), dy=(y-H/2)/(H*.6), d=Math.min(1,Math.sqrt(dx*dx+dy*dy));
+  const o=(.22*(.08+.72*d*d)).toFixed(3);
+  h+='<path d="M'+x+' '+(y-5.5)+'L'+(x+1.6)+' '+(y-1.6)+'L'+(x+5.5)+' '+y+'L'+(x+1.6)+' '+(y+1.6)+'L'+x+' '+(y+5.5)+'L'+(x-1.6)+' '+(y+1.6)+'L'+(x-5.5)+' '+y+'L'+(x-1.6)+' '+(y-1.6)+'Z" fill="none" stroke="'+G+'" stroke-width=".18" stroke-opacity="'+o+'"/>';
+}
+const rect=(i,w)=>'<rect x="'+i+'" y="'+i+'" width="'+(W-2*i)+'" height="'+(H-2*i)+'" fill="none" stroke="'+G+'" stroke-width="'+w+'"/>';
+h+=rect(7,.7)+rect(8.2,.25)+rect(16.6,.25)+rect(17.8,.6);
+const star=(x,y)=>{const r=2.1,r2=.95;let p='';for(let k=0;k<16;k++){const a=Math.PI*k/8,rr=k%2?r2:r;p+=(k?'L':'M')+(x+rr*Math.cos(a)).toFixed(2)+' '+(y+rr*Math.sin(a)).toFixed(2)}return '<path d="'+p+'Z" fill="none" stroke="'+G+'" stroke-width=".3"/><circle cx="'+x+'" cy="'+y+'" r=".45" fill="'+G+'"/>'};
+const dia=(x,y)=>'<path d="M'+x+' '+(y-.8)+'L'+(x+.8)+' '+y+'L'+x+' '+(y+.8)+'L'+(x-.8)+' '+y+'Z" fill="'+G2+'"/>';
+const c=12.4, st=7.5;
+for(let x=c+st;x<=W-c-st+.1;x+=st)h+=star(x,c)+star(x,H-c);
+for(let x=c+st*1.5;x<=W-c-st*1.5+.1;x+=st)h+=dia(x,c)+dia(x,H-c);
+for(let y=c+st;y<=H-c-st+.1;y+=st)h+=star(c,y)+star(W-c,y);
+for(let y=c+st*1.5;y<=H-c-st*1.5+.1;y+=st)h+=dia(c,y)+dia(W-c,y);
+[[c,c],[W-c,c],[c,H-c],[W-c,H-c]].forEach(([x,y])=>{
+  h+='<rect x="'+(x-4.2)+'" y="'+(y-4.2)+'" width="8.4" height="8.4" fill="#FBF8F0" stroke="'+G+'" stroke-width=".35"/>'
+   +'<rect x="'+(x-3)+'" y="'+(y-3)+'" width="6" height="6" fill="none" stroke="'+G+'" stroke-width=".25" transform="rotate(45 '+x+' '+y+')"/>'
+   +'<rect x="'+(x-3)+'" y="'+(y-3)+'" width="6" height="6" fill="none" stroke="'+G+'" stroke-width=".25"/>'
+   +'<circle cx="'+x+'" cy="'+y+'" r="1.1" fill="'+G+'"/>';
+});
+s.innerHTML=h;
+
+/* ---------- البيانات ---------- */
+const C=window.CONFIG, T=C.certificate;
+const q=new URLSearchParams(location.hash.slice(1)||location.search.slice(1));
+const data=window.CERT_DATA||{name:q.get('name')||'فلان بن فلان',texts:(q.get('t')||'1,2,3').split(',').map(Number),date:q.get('d')||null};
+const set=(id,t)=>document.getElementById(id).textContent=t;
+set('bism',T.bismillah);set('title',T.title);set('opening',T.opening);set('nameLabel',T.nameLabel);
+set('textsLabel',T.textsLabel);set('advice',T.advice);set('note',T.note);
+set('role',T.sheikhRole);set('sheikh',T.sheikhLabel);set('stampLbl',T.stampLabel);
+// الجملة مع اسم الشيخ بلون مميز
+const att=document.getElementById('attended');
+const m=T.attended.split('صهيب الزعبي – أبو عاصم');
+if(m.length===2){att.append(m[0]);const b=document.createElement('span');b.className='sh';b.textContent='صهيب الزعبي – أبو عاصم';att.append(b,m[1]);}else att.textContent=T.attended;
+if(!T.showSignature)document.getElementById('sig').style.visibility='hidden';
+if(!T.showStamp)document.getElementById('stampBlock').style.visibility='hidden';
+// المتون المختارة فقط، بترتيبها في الإعدادات
+const tx=document.getElementById('texts');
+C.texts.filter(t=>data.texts.includes(t.id)).forEach((t,i)=>{if(i){const s=document.createElement('span');s.className='sep';s.textContent='•';tx.append(s)}tx.append('«'+t.cert+'»')});
+tx.append('.');
+// التاريخ الهجري (أم القرى) بتوقيت برلين
+let dt=T.issueDate?new Date(T.issueDate+'T12:00:00Z'):(data.date?new Date(data.date):new Date()); if(isNaN(dt))dt=new Date();
+let hj='';
+try{hj=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab',{timeZone:'Europe/Berlin',day:'numeric',month:'long',year:'numeric'}).format(dt).replace(/\s?هـ$/,'')+'هـ'}
+catch(e){hj=new Intl.DateTimeFormat('ar-EG',{timeZone:'Europe/Berlin',day:'numeric',month:'long',year:'numeric'}).format(dt)+'م'}
+document.getElementById('date').innerHTML='';
+document.getElementById('date').append(T.issuedLabel+' ');const db=document.createElement('b');db.textContent=hj;document.getElementById('date').append(db);
+// الاسم: تصغير مدروس ليبقى في سطر واحد، ثم سطران عند الحاجة
+const n=document.getElementById('name');n.textContent=data.name;
+const BLANK=q.get('blank')==='1';
+if(BLANK){n.textContent='';}
+document.fonts.ready.then(()=>{
+  const row=document.getElementById('nmRow'), lab=row.querySelector('.l');
+  const avail=()=>row.clientWidth-lab.getBoundingClientRect().width-14;
+  let fs=22;n.style.fontSize=fs+'pt';
+  while(n.getBoundingClientRect().width>avail()&&fs>13){fs-=.5;n.style.fontSize=fs+'pt'}
+  if(n.getBoundingClientRect().width>avail()){n.style.whiteSpace='normal';n.style.minWidth='0';n.style.flex='1';n.style.fontSize='15pt';n.style.lineHeight='1.35'}
+  if(BLANK){
+    const row=document.getElementById('nmRow'),lab=row.querySelector('.l'),bl=document.getElementById('bl');
+    const r=row.getBoundingClientRect(),l=lab.getBoundingClientRect(),b=bl.getBoundingClientRect();
+    window.NAMEBOX={left:r.left,right:l.left-12,top:r.top,bottom:r.bottom,baseline:b.top};
+  }
+  // إن زاد المحتوى عن مساحته يُصغَّر خط النص قليلًا حتى لا يتداخل مع التذييل
+  const bd=document.getElementById('body');let bf=15.5;
+  while(bd.scrollHeight>bd.clientHeight+1&&bf>12){bf-=.5;bd.style.fontSize=bf+'pt'}
+  document.body.dataset.ready='1';
+  if(q.get('print')==='1')setTimeout(()=>window.print(),300);
+});
+})();
+</script>
+</body></html>

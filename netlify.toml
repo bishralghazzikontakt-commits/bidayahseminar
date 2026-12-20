@@ -1,0 +1,23 @@
+# أُضيف من أجل صفحة الشهادات /shahada فقط — إعدادات النشر الأخرى تبقى كما هي في لوحة Netlify
+[functions]
+  node_bundler = "esbuild"
+  external_node_modules = ["harfbuzzjs"]
+  included_files = ["shahada-server/**", "shahada/config.js", "node_modules/harfbuzzjs/dist/*.wasm"]
+
+# ملفات الخادم ليست صفحات عامة
+[[redirects]]
+  from = "/shahada-server/*"
+  to = "/404"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[headers]]
+  for = "/shahada/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
