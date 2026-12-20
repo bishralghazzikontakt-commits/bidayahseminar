@@ -206,10 +206,9 @@ html,body{overflow-x:hidden}
     <div class="preview" id="pv"><iframe id="cf" title="Bescheinigung" tabindex="-1"></iframe></div>
     <div class="btns">
       <button class="go" id="dl" type="button" style="margin-top:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E3CB86" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span class="bi"><span class="t-ar">تنزيل الشهادة</span><small class="t-de">Bescheinigung herunterladen</small></span></button>
-      <a class="btn2 bi" id="view" target="_blank" rel="noopener"><span class="t-ar">عرض الشهادة</span><span class="t-de">Bescheinigung ansehen</span></a>
     </div>
     <div class="mail bi" id="mail"><span class="t-ar">نسخة المعاينة: لم يُربط إرسال البريد بعد.</span><span class="t-de">Vorschau: Der E-Mail-Versand ist noch nicht verbunden.</span></div>
-    <button class="btn2" type="button" id="again" style="width:100%;margin-top:12px"><span class="bi"><span class="t-ar">إصدار شهادة أخرى</span><span class="t-de">Weitere Bescheinigung erstellen</span></span></button>
+    <button class="btn2" type="button" id="again" style="width:100%;margin-top:12px"><span class="bi"><span class="t-ar">إصدار شهادة لشخص آخر</span><span class="t-de">Bescheinigung für eine weitere Person</span></span></button>
   </section>
   </main>
 
@@ -347,7 +346,7 @@ function renderCert(d){return new Promise((res,rej)=>{
 function fit(){const pv=$('#pv'),f=$('#cf');const s=pv.clientWidth/1123;f.style.transform=`scale(${s})`;pv.style.height=(794*s)+'px'}
 function showDone(d){
   $('#f').style.display='none';const dn=$('#done');dn.style.position='';dn.style.visibility='';dn.style.display='block';fit();
-  $('#view').href=pdfUrl||certUrl(d);window.scrollTo({top:0,behavior:'smooth'});
+window.scrollTo({top:0,behavior:'smooth'});
 }
 window.addEventListener('resize',()=>{if($('#done').style.display==='block')fit()});
 $('#dl').onclick=()=>{
@@ -355,7 +354,7 @@ $('#dl').onclick=()=>{
   let w=null;try{w=window.open(certUrl(last)+'&print=1','_blank')}catch(e){}
   if(!w){$('#mail').style.display='';mail(bi('في نسخة المعاينة لا يعمل التنزيل؛ سيعمل ملف PDF في الموقع النهائي.','In der Vorschau ist der Download deaktiviert; im fertigen Portal wird die PDF heruntergeladen.'))}
 };
-$('#again').onclick=()=>{$('#done').style.display='none';$('#f').style.display='';window.scrollTo({top:0})};
+$('#again').onclick=()=>{nameEl.value='';opts.querySelectorAll('input:checked').forEach(i=>{i.checked=false;i.closest('.opt').classList.remove('on')});cons.checked=false;save();check();$('#done').style.display='none';$('#f').style.display='';window.scrollTo({top:0})};
 })();
 </script>
 </body>
