@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>الباب – مسح التذاكر</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.st{display:flex;gap:8px;margin-top:12px}.st div{flex:1;background:#fff;border:1px solid rgba(180,146,54,.4);border-radius:14px;padding:8px;text-align:center}
+.st b{display:block;font:700 26px Plex}.st span{font-size:12.5px;color:var(--muted)}
+.cam{position:relative;margin-top:14px;border-radius:22px;overflow:hidden;background:#0B1824;aspect-ratio:1/1}
+.cam video{width:100%;height:100%;object-fit:cover}
+.cam .fr{position:absolute;inset:18%;border:3px solid rgba(227,203,134,.9);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
+.cam .msg{position:absolute;inset:auto 0 12px;text-align:center;color:#fff;font-weight:600;font-size:14px}
+.res{position:fixed;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;padding:24px}
+.res.show{display:flex}.res.ok{background:#2F6B3A}.res.used{background:#A86A12}.res.invalid{background:#9A2F25}
+.res .ic{font-size:86px;line-height:1}.res h3{font:700 34px Plex;margin-top:8px}.res .n{font-family:Amiri;font-weight:700;font-size:40px;margin-top:10px}.res .p{font:600 24px Plex;margin-top:6px;opacity:.95}.res small{display:block;margin-top:14px;font-size:16px;opacity:.9}
+.man{display:flex;gap:8px;margin-top:12px}.man input{direction:ltr;text-align:center;letter-spacing:.1em;text-transform:uppercase}.man .btn{width:auto;margin:0;padding:0 18px}
+</style>
+<script src="vendor/jsQR.js"></script>
+</head><body><div class="wrap">
+ <div class="top"><div class="lg"><img src="assets/assahaba_logo.png" alt=""></div><div class="org"><b>مسح التذاكر</b><span>للمنظمين فقط</span></div></div>
+ <form class="card" id="login"><h2>رمز الدخول</h2><p class="sub">اكتب الرمز الذي أعطاك إياه المسؤول.</p>
+  <input type="password" id="pin" inputmode="numeric" autocomplete="off" placeholder="••••••"><div class="err" id="ePin">الرمز غير صحيح.</div>
+  <button class="btn" type="submit">دخول</button></form>
+ <section id="app" hidden>
+  <div class="st"><div><b id="sIn">–</b><span>دخلوا</span></div><div><b id="sReg">–</b><span>مسجّلون</span></div><div><b id="sMW">–</b><span>رجال · نساء دخلوا</span></div></div>
+  <div class="cam"><video id="v" playsinline muted></video><div class="fr"></div><div class="msg" id="camMsg">وجّه الكاميرا إلى رمز التذكرة</div></div>
+  <button class="btn gold" id="startCam" type="button">تشغيل الكاميرا</button>
+  <div class="man"><input type="text" id="code" placeholder="XXXXX-XXXXX" maxlength="11" autocomplete="off"><button class="btn" id="mBtn" type="button">تحقق</button></div>
+  <div class="hint">إذا لم يعمل المسح، اكتب الرمز المكتوب تحت الـ QR في التذكرة.</div>
+ </section>
+</div>
+<div class="res" id="res"><div class="ic" id="rIc"></div><h3 id="rH"></h3><div class="n" id="rN"></div><div class="p" id="rP"></div><small>اضغط في أي مكان للمتابعة</small></div>
+<script>
+const $=s=>document.querySelector(s);let PIN='';try{PIN=sessionStorage.getItem('liqa_pin')||''}catch(e){}
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function pp(t){const a=[];if(t.men)a.push(t.men===1?'رجل واحد':t.men===2?'رجلان':ar(t.men)+' رجال');if(t.women)a.push(t.women===1?'امرأة واحدة':t.women===2?'امرأتان':ar(t.women)+' نساء');return a.join(' · ')}
+async function api(p,b){const r=await fetch('/api/liqa/'+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...b,pin:PIN})});return {status:r.status,j:await r.json().catch(()=>({}))}}
+async function stats(){const {status,j}=await api('stats',{});if(status===401){logout();return false}if(j.ok){const s=j.stats;$('#sIn').textContent=ar(s.inMen+s.inWomen);$('#sReg').textContent=ar(s.men+s.women);$('#sMW').textContent=ar(s.inMen)+' · '+ar(s.inWomen)}return true}
+function logout(){PIN='';try{sessionStorage.removeItem('liqa_pin')}catch(e){}$('#app').hidden=true;$('#login').hidden=false}
+$('#login').onsubmit=async e=>{e.preventDefault();PIN=$('#pin').value.trim();const ok=await stats();$('#ePin').classList.toggle('show',!ok);if(ok){try{sessionStorage.setItem('liqa_pin',PIN)}catch(e){}$('#login').hidden=true;$('#app').hidden=false}};
+if(PIN)stats().then(ok=>{if(ok){$('#login').hidden=true;$('#app').hidden=false}});
+setInterval(()=>{if(PIN&&!$('#app').hidden)stats()},20000);
+let busy=false,lastId='',lastAt=0;
+function idFrom(text){const T=String(text).trim().toUpperCase();const u=T.match(/#T=([2-9A-HJKMNP-Z]{10})$/);if(u)return u[1];if(/^HTTP/.test(T))return null;const m=T.match(/^([2-9A-HJKMNP-Z]{5})-?([2-9A-HJKMNP-Z]{5})$/);return m?m[1]+m[2]:null}
+async function check(id){
+ if(busy)return;if(id===lastId&&Date.now()-lastAt<4000)return;busy=true;lastId=id;lastAt=Date.now();
+ let r;try{r=await api('checkin',{id})}catch(e){r={status:0,j:{}}}
+ const res=$('#res');res.className='res show';
+ if(r.status===401){logout();res.className='res';busy=false;return}
+ const t=r.j.ticket||{};
+ if(r.j.status==='ok'){res.classList.add('ok');$('#rIc').textContent='✓';$('#rH').textContent='أهلًا وسهلًا';$('#rN').textContent=t.name;$('#rP').textContent=pp(t);if(navigator.vibrate)navigator.vibrate(80)}
+ else if(r.j.status==='used'){res.classList.add('used');$('#rIc').textContent='!';$('#rH').textContent='هذه التذكرة استُعملت من قبل';$('#rN').textContent=t.name;$('#rP').textContent='دخلت الساعة '+new Date(t.in).toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'})+' · '+pp(t);if(navigator.vibrate)navigator.vibrate([60,60,60])}
+ else if(r.status===0||r.status>=500){res.classList.add('invalid');$('#rIc').textContent='⟳';$('#rH').textContent='لا يوجد اتصال';$('#rN').textContent='';$('#rP').textContent='تأكد من الإنترنت ثم امسح مرة أخرى'}
+ else{res.classList.add('invalid');$('#rIc').textContent='✕';$('#rH').textContent='تذكرة غير صحيحة';$('#rN').textContent='';$('#rP').textContent=''}
+ stats();
+}
+$('#res').onclick=()=>{$('#res').className='res';busy=false};
+$('#mBtn').onclick=()=>{const id=idFrom($('#code').value);if(id){check(id);$('#code').value=''}else{$('#code').focus()}};
+/* الكاميرا */
+let stream=null;const v=$('#v'),cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+$('#startCam').onclick=async()=>{
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:1280}},audio:false});v.srcObject=stream;await v.play();$('#startCam').hidden=true;tick()}
+ catch(e){$('#camMsg').textContent='لم نستطع تشغيل الكاميرا. اسمح للمتصفح باستخدامها، أو اكتب الرمز يدويًا.'}
+};
+function tick(){
+ if(v.readyState>=2&&!busy){const s=Math.min(v.videoWidth,v.videoHeight),cs=Math.min(s,720);cv.width=cv.height=cs;
+  cx.drawImage(v,(v.videoWidth-s)/2,(v.videoHeight-s)/2,s,s,0,0,cs,cs);
+  const img=cx.getImageData(0,0,cs,cs),q=jsQR(img.data,cs,cs,{inversionAttempts:'dontInvert'});
+  if(q&&q.data){const id=idFrom(q.data);if(id)check(id)}}
+ requestAnimationFrame(tick);
+}
+</script></body></html>
