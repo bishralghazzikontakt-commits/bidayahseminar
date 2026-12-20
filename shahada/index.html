@@ -180,10 +180,10 @@ html,body{overflow-x:hidden}
     </div>
 
     <div class="step" id="s5">
-      <div class="lbl"><span class="num">4</span><label class="bi" for="code"><span class="t-ar">رمز الحضور</span><span class="t-de">Teilnahme-Code</span></label></div>
-      <input type="text" id="code" name="code" inputmode="numeric" autocomplete="off" maxlength="8" dir="ltr" placeholder="• • • •" style="text-align:center;letter-spacing:.4em;font-size:26px;font-weight:700">
-      <div class="hint bi"><span class="t-ar">اكتب الرمز المعروض على شاشة المسجد.</span><span class="t-de">Gib den Code ein, der auf dem Bildschirm in der Moschee angezeigt wird.</span></div>
-      <div class="err bi"><span class="t-ar">الرمز غير صحيح. انظر إلى الشاشة في المسجد.</span><span class="t-de">Der Code ist nicht korrekt. Bitte schau auf den Bildschirm in der Moschee.</span></div>
+      <div class="lbl"><span class="num">3</span><div class="bi"><span class="t-ar">الإقرار</span><span class="t-de">Bestätigung</span></div></div>
+      <div class="hint bi" style="margin:0 0 10px"><span class="t-ar">الشهادة لمن حضر الدورة في المسجد، ولمن تابع جميع دروسها كاملةً عبر البث المباشر على يوتيوب.</span><span class="t-de">Die Bescheinigung erhält, wer das Seminar in der Moschee besucht oder alle Lektionen vollständig im YouTube-Livestream angesehen hat.</span></div>
+      <label class="consent"><input type="checkbox" id="attest"><span class="bi"><span class="t-ar">أُقرّ بأنني حضرت الدورة في المسجد، أو شاهدت جميع دروسها كاملةً عبر البث المباشر.</span><span class="t-de">Ich bestätige, dass ich das Seminar in der Moschee besucht oder alle Lektionen vollständig im Livestream angesehen habe.</span></span></label>
+      <div class="err bi"><span class="t-ar">يرجى تأكيد الإقرار.</span><span class="t-de">Bitte bestätige.</span></div>
     </div>
 
     <div class="step" id="s4">
@@ -272,7 +272,7 @@ document.querySelector('#more button').onclick=function(){const m=this.parentEle
 const MAIL_ON=!!(C.email&&C.email.enabled);
 if(!MAIL_ON){$('#s3').remove();$('#mail').style.display='none'}
 {let k=1;document.querySelectorAll('#f .step .num').forEach(n=>n.textContent=k++)}
-const codeEl=$('#code'),nameEl=$('#name'),mailEl=$('#email')||{value:'',addEventListener(){}},cons=$('#consent'),go=$('#go');
+const attEl=$('#attest'),nameEl=$('#name'),mailEl=$('#email')||{value:'',addEventListener(){}},cons=$('#consent'),go=$('#go');
 const cleanName=v=>v.normalize('NFC').replace(/[\u0000-\u001F\u007F<>{}\[\]\\]/g,'').replace(/\s+/g,' ').trim();
 const validName=v=>{v=cleanName(v);return v.length>=3&&v.length<=120&&/\p{L}/u.test(v)&&(v.match(/\p{L}/gu)||[]).length>=2};
 const validMail=v=>/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())&&v.trim().length<=160;
@@ -280,7 +280,7 @@ let codeBad=false;
 const normCode=v=>String(v).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');
 const sel=()=>[...opts.querySelectorAll('input:checked')].map(i=>+i.value).sort((a,b)=>a-b);
 function check(show){
-  const r={s1:validName(nameEl.value),s2:sel().length>0,s3:!MAIL_ON||validMail(mailEl.value),s5:normCode(codeEl.value).length>=4&&!codeBad,s4:cons.checked};
+  const r={s1:validName(nameEl.value),s2:sel().length>0,s3:!MAIL_ON||validMail(mailEl.value),s5:attEl.checked,s4:cons.checked};
   go.disabled=!Object.values(r).every(Boolean);
   if(show)Object.entries(r).forEach(([k,v])=>{const el=$('#'+k);if(el)el.classList.toggle('show',!v)});
   else Object.entries(r).forEach(([k,v])=>{const el=$('#'+k);if(v&&el)el.classList.remove('show')});
@@ -288,8 +288,8 @@ function check(show){
 }
 nameEl.addEventListener('blur',()=>{if(nameEl.value)$('#s1').classList.toggle('show',!validName(nameEl.value))});
 mailEl.addEventListener('blur',()=>{if(MAIL_ON&&mailEl.value)$('#s3').classList.toggle('show',!validMail(mailEl.value))});
-[nameEl,mailEl,cons,codeEl].forEach(el=>el.addEventListener('input',()=>{check();save()}));
-codeEl.addEventListener('input',()=>{codeBad=false;$('#s5').classList.remove('show');check()});
+[nameEl,mailEl,cons].forEach(el=>el.addEventListener('input',()=>{check();save()}));
+attEl.addEventListener('change',()=>check());
 cons.addEventListener('change',()=>{check();save()});
 /* keep data (also across language switch / reload) */
 function save(){sess.set('form',{n:nameEl.value,m:mailEl.value,t:sel()})}
@@ -322,7 +322,7 @@ $('#f').addEventListener('submit',async e=>{
   last=data;
   try{
     let res=null;
-    try{ res=await fetch(API+'/pdf',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...data,code:normCode(codeEl.value),consent:true,lang:L()?'de':'ar',website:''})}) }catch(_){ res=null }
+    try{ res=await fetch(API+'/pdf',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...data,attest:true,consent:true,lang:L()?'de':'ar',website:''})}) }catch(_){ res=null }
     if(res&&res.ok){
       if(pdfUrl)URL.revokeObjectURL(pdfUrl);
       pdfUrl=URL.createObjectURL(await res.blob()); token=res.headers.get('x-mail-token');
@@ -333,8 +333,7 @@ $('#f').addEventListener('submit',async e=>{
     }else{
       let code='generic'; try{code=(await res.json()).error||code}catch(_){}
       if(res.status===429||res.status>=500&&code==='generic')code='busy';
-      if(code==='code'){codeBad=true;$('#s5').classList.add('show');$('#s5').scrollIntoView({behavior:'smooth',block:'center'});codeEl.focus()}
-      else{const m=ERR[code]||ERR.generic; alert(L()?m[1]:m[0]);}
+      const m=ERR[code]||ERR.generic; alert(L()?m[1]:m[0]);
     }
   }catch(err){ alert(L()?ERR.generic[1]:ERR.generic[0]); }
   finally{ busy=false;$('#wait').style.display='none';check(); }
@@ -371,7 +370,7 @@ $('#dl').onclick=()=>{
   let w=null;try{w=window.open(certUrl(last)+'&print=1','_blank')}catch(e){}
   if(!w){$('#mail').style.display='';mail(bi('في نسخة المعاينة لا يعمل التنزيل؛ سيعمل ملف PDF في الموقع النهائي.','In der Vorschau ist der Download deaktiviert; im fertigen Portal wird die PDF heruntergeladen.'))}
 };
-$('#again').onclick=()=>{nameEl.value='';opts.querySelectorAll('input:checked').forEach(i=>{i.checked=false;i.closest('.opt').classList.remove('on')});cons.checked=false;save();check();$('#done').style.display='none';$('#f').style.display='';window.scrollTo({top:0})};
+$('#again').onclick=()=>{attEl.checked=false;nameEl.value='';opts.querySelectorAll('input:checked').forEach(i=>{i.checked=false;i.closest('.opt').classList.remove('on')});cons.checked=false;save();check();$('#done').style.display='none';$('#f').style.display='';window.scrollTo({top:0})};
 })();
 </script>
 </body>
