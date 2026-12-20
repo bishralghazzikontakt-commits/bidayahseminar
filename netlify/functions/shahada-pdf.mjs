@@ -1,6 +1,17 @@
 // POST /api/shahada/pdf  →  ملف PDF للشهادة + رمز موقّع لإرسال البريد لاحقاً. لا يُخزَّن شيء.
 import { loadConfig, validate, buildPdf } from '../../shahada-server/lib/certificate.mjs';
+import crypto from 'node:crypto';
 import { json, sign, isOpen, validMail, readBody } from '../../shahada-server/lib/common.mjs';
+// رمز الحضور المعروض على شاشة المسجد: يُتحقق منه هنا فقط (بصمة scrypt). لتغييره: متغير البيئة SHAHADA_CODE في Netlify يتقدّم على البصمة.
+const CODE_SALT = '49223dedba2e6dfca7d18b7c28278d5b', CODE_HASH = 'd8de6effaa8c5029aca6eaab177133837ed7aa1bfc9359930f997b6fdf309dc2';
+const toLatin = (v) => String(v ?? '').replace(/[\u0660-\u0669]/g, (d) => d.charCodeAt(0) - 0x660).replace(/[\u06F0-\u06F9]/g, (d) => d.charCodeAt(0) - 0x6F0).replace(/\D/g, '');
+function codeOk(v) {
+  const c = toLatin(v); if (c.length < 4 || c.length > 8) return false;
+  const env = process.env.SHAHADA_CODE;
+  if (env) return crypto.timingSafeEqual(crypto.createHash('sha256').update(c).digest(), crypto.createHash('sha256').update(toLatin(env)).digest());
+  const got = crypto.scryptSync(c, Buffer.from(CODE_SALT, 'hex'), 32, { N: 16384 });
+  return crypto.timingSafeEqual(got, Buffer.from(CODE_HASH, 'hex'));
+}
 const cfg = loadConfig();
 export default async (req) => {
   if (req.method !== 'POST') return json({ error: 'method' }, 405);
@@ -8,6 +19,7 @@ export default async (req) => {
   const b = await readBody(req);
   if (!b) return json({ error: 'generic' }, 400);
   if (b.website) return json({ error: 'generic' }, 400);          // honeypot
+  if (!codeOk(b.code)) { await new Promise((r) => setTimeout(r, 600)); return json({ error: 'code' }, 403); }
   if (b.consent !== true) return json({ error: 'consent' }, 400);
   const MAIL_ON = !!cfg.email?.enabled;
   const email = MAIL_ON ? String(b.email || '').trim() : '';
