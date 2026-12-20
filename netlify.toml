@@ -2,7 +2,7 @@
 [functions]
   node_bundler = "esbuild"
   external_node_modules = ["harfbuzzjs"]
-  included_files = ["shahada-server/**", "shahada/config.js", "node_modules/harfbuzzjs/dist/*.wasm"]
+  included_files = ["shahada-server/**", "shahada/config.js", "node_modules/harfbuzzjs/dist/*.wasm", "liqa/config.js"]
 
 # ملفات الخادم ليست صفحات عامة
 [[redirects]]
@@ -21,3 +21,11 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "no-referrer"
+
+[[headers]]
+  for = "/liqa/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex"
+    Permissions-Policy = "camera=(self)"

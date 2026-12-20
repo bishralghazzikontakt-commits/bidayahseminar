@@ -5,6 +5,7 @@
   "description": "Static site + certificate function (/shahada)",
   "dependencies": {
     "harfbuzzjs": "1.6.4",
-    "pdf-lib": "1.17.1"
+    "pdf-lib": "1.17.1",
+    "@netlify/blobs": "11.1.15"
   }
 }
