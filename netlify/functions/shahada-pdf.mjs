@@ -19,7 +19,7 @@ export default async (req) => {
   const b = await readBody(req);
   if (!b) return json({ error: 'generic' }, 400);
   if (b.website) return json({ error: 'generic' }, 400);          // honeypot
-  if (!codeOk(b.code)) { await new Promise((r) => setTimeout(r, 600)); return json({ error: 'code' }, 403); }
+  if (b.attest !== true) return json({ error: 'attest' }, 400);   // إقرار: حضور في المسجد أو مشاهدة كل الدروس في البث
   if (b.consent !== true) return json({ error: 'consent' }, 400);
   const MAIL_ON = !!cfg.email?.enabled;
   const email = MAIL_ON ? String(b.email || '').trim() : '';
