@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5EF">
+<title>إصدار شهادة الحضور · Teilnahmebescheinigung – دورة بداية الشتوية</title>
+<meta name="claude:search" content="A bilingual Arabic and German form for issuing personal attendance certificates of a winter Islamic study seminar. Attendees enter their name, tick the texts they attended and an email, then see their certificate with an ornate gold frame. Ivory, olive and navy design; a certificate generator preview.">
+<style>
+@font-face{font-family:Amiri;src:url(fonts/Amiri-Bold.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-Medium.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-SemiBold.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/IBMPlexSansArabic-Bold.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Corm;src:url(fonts/Cormorant.woff2);font-weight:300 700;font-display:swap}
+:root{--navy:#122739;--olive:#46512A;--gold:#B49236;--gold2:#D6B76A;--ivory:#F7F5EF;--warm:#FBFAF6;--muted:#5b6a76;--err:#9a3b2e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Plex,system-ui,sans-serif;color:var(--navy);background:radial-gradient(ellipse 90% 60% at 50% 0%,#FBFAF6 0%,#F5F2E9 70%,#EEE9DC 100%) fixed;min-height:100vh;line-height:1.5}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23122739' stroke-width='1.2'%3E%3Cpath d='M45 11 L54 36 L79 45 L54 54 L45 79 L36 54 L11 45 L36 36Z'/%3E%3Crect x='26' y='26' width='38' height='38'/%3E%3C/g%3E%3C/svg%3E")}
+.wrap{position:relative;max-width:640px;margin:0 auto;padding:18px 18px 40px}
+/* top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.badge{width:58px;height:58px;border-radius:14px;background:#F4F3EF;border:1.5px solid rgba(180,146,54,.75);display:flex;align-items:center;justify-content:center;flex:none}
+.badge img{max-height:46px;max-width:46px}
+.lang{display:flex;border:1.5px solid rgba(180,146,54,.6);border-radius:30px;overflow:hidden;background:#fff;direction:ltr}
+.lang button{border:0;background:none;padding:7px 16px;font:600 14px Plex;color:var(--muted);letter-spacing:.06em;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--olive);color:#fff}
+/* hero */
+.hero{text-align:center;margin-top:14px}
+.course{font-family:Amiri;font-weight:700;font-size:24px}
+.course small{display:block;font-family:Corm;font-weight:700;font-size:15px;letter-spacing:.3em;color:var(--gold);margin-top:-2px}
+.meta{font-size:13.5px;color:var(--muted);margin-top:6px}
+.meta b{font-weight:600;color:var(--navy)}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:16px 0 6px}
+.orn i{width:56px;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold))}.orn i:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.orn b{width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+h1{font-family:Amiri;font-weight:700;font-size:38px;line-height:1.2;color:var(--olive)}
+.sub{margin-top:6px}
+.t-ar{display:block}
+.t-de{display:block;direction:ltr;unicode-bidi:isolate}
+/* one language per view */
+html[lang=ar] .bi .t-de{display:none!important}
+html[lang=de] .bi .t-ar{display:none!important}
+html[lang=de] .opt .bi.keep .t-ar{display:block!important;font-family:Amiri;font-size:17px;color:var(--muted);font-weight:700;margin-top:2px}
+html[lang=de] h1,html[lang=de] .course .ca{font-family:Plex}
+html[lang=de] .course small{display:none}
+/* (old secondary sizing kept harmless) */
+.bi .t-de{font-size:.8em;color:var(--muted);font-weight:500}
+html[lang=de] .bi .t-de{font-size:1em;color:inherit;font-weight:inherit}
+html[lang=de] .bi .t-ar{font-size:.82em;color:var(--muted);font-weight:500}
+h1.bi .t-de{font-family:Plex;font-size:20px;font-weight:600;color:var(--olive);margin-top:4px}
+html[lang=de] h1.bi .t-de{font-family:Plex;font-size:30px}
+html[lang=de] h1.bi .t-ar{font-family:Amiri;font-size:22px;color:var(--olive)}
+.intro{font-size:16px;margin-top:10px;text-align:center}
+/* card */
+.card{background:rgba(255,255,255,.82);border:1px solid rgba(180,146,54,.35);border-radius:22px;padding:22px 18px;margin-top:22px;box-shadow:0 14px 34px -26px rgba(18,39,57,.35)}
+.step{margin-bottom:24px}
+.step:last-of-type{margin-bottom:12px}
+.lbl{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--olive);color:#F4EBD3;display:flex;align-items:center;justify-content:center;font:700 18px Plex;border:2px solid rgba(214,183,106,.85);margin-top:0}
+.lbl .bi{font-weight:700;font-size:18px}
+.hint{font-size:14px;color:var(--muted);margin-top:8px}
+.hint .t-de{font-size:13px}
+input[type=text],input[type=email]{width:100%;font:500 18px Plex;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(18,39,57,.18);background:#fff;color:var(--navy);outline:none;transition:border-color .15s,box-shadow .15s}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(214,183,106,.22)}
+input[type=email]{direction:ltr;text-align:left}
+#name{unicode-bidi:plaintext}
+.err{color:var(--err);font-size:13.5px;margin-top:6px;display:none}
+.step:not(.show) .err{display:none!important}
+/* text options */
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{position:relative;display:block;border:1.5px solid rgba(18,39,57,.14);border-radius:18px;background:#fff;padding:16px 16px 16px 56px;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+html[lang=de] .opt{padding:16px 56px 16px 16px}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .box{position:absolute;left:16px;top:18px;width:26px;height:26px;border-radius:8px;border:1.5px solid rgba(18,39,57,.3);background:#fff;display:flex;align-items:center;justify-content:center}
+html[lang=de] .opt .box{left:auto;right:16px}
+.opt .box svg{opacity:0;transition:opacity .12s}
+.opt.on{border-color:var(--gold);background:#FBF6E8;box-shadow:0 0 0 3px rgba(214,183,106,.18)}
+.opt.on .box{background:var(--gold);border-color:var(--gold)}
+.opt.on .box svg{opacity:1}
+.opt input:focus-visible~.box{box-shadow:0 0 0 4px rgba(214,183,106,.35)}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:var(--olive);background:rgba(70,81,42,.08);border-radius:20px;padding:2px 10px;margin-bottom:6px}
+.opt .bi{font-family:Amiri;font-weight:700;font-size:21px;line-height:1.35}
+.opt .bi .t-de{font-family:Plex;font-size:14.5px}
+html[lang=de] .opt .bi .t-ar{font-family:Amiri;font-size:17px}
+html[lang=de] .opt .bi .t-de{font-size:17px;font-weight:600}
+.opt .subt{margin-top:6px;font-size:14.5px;color:var(--olive);font-weight:600}
+.opt .subt .t-de{font-size:12.5px;font-weight:500;color:var(--muted)}
+.acc{margin-top:10px}
+.acc button{border:0;background:none;font:600 14px Plex;color:var(--gold);display:flex;align-items:center;gap:6px;cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+.acc button .ch{transition:transform .2s;display:inline-block}
+.acc[open] .ch{transform:rotate(180deg)}
+.acc ul{list-style:none;margin-top:8px;border-inline-start:2px solid rgba(214,183,106,.6);padding-inline-start:12px;display:none}
+.acc[data-open] ul{display:block}
+.acc li{font-size:14.5px;padding:5px 0}
+.acc li .t-de{font-size:12.5px;color:var(--muted)}
+/* consent */
+.consent{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:14.5px}
+.consent input{flex:none;width:22px;height:22px;margin-top:3px;accent-color:var(--olive)}
+.consent .t-de{font-size:13px!important;color:var(--muted)}
+.more{margin-top:8px;padding-inline-start:34px}
+.more button{border:0;background:none;font:600 13.5px Plex;color:var(--gold);display:flex;align-items:center;gap:6px;cursor:pointer;padding:2px 0}
+.more .bi .t-de{font-size:12.5px}
+.morebody{display:none;margin-top:6px;font-size:13px;color:var(--muted);line-height:1.6}
+.more[data-open] .morebody{display:block}
+.more[data-open] .ch{transform:rotate(180deg)}
+.more .ch{display:inline-block;transition:transform .2s}
+.morebody a{color:var(--olive);font-weight:600}
+/* button */
+.go{width:100%;margin-top:22px;border:0;border-radius:16px;background:var(--olive);color:#fff;padding:16px 18px;font:700 19px Plex;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 10px 24px -14px rgba(70,81,42,.8);transition:filter .15s,opacity .15s}
+.go small{display:block;font-weight:500;font-size:13.5px;color:#E3CB86!important}
+.go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.go .ic{flex:none}
+.wait{display:none;text-align:center;padding:26px 10px;margin-top:16px;border:1px solid rgba(180,146,54,.4);border-radius:18px;background:#FBF6E8}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(180,146,54,.25);border-top-color:var(--gold);margin:0 auto 12px;animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.wait .say{margin-top:14px;font-size:13.5px;color:var(--muted)}
+.wait .dh{font-family:Amiri;font-weight:700;font-size:24px;color:var(--gold);margin-top:4px}
+/* success */
+#done{display:none}
+.ok{width:76px;height:76px;margin:6px auto 12px;border-radius:50%;background:var(--olive);border:3px solid var(--gold2);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(214,183,106,.18)}
+.preview{direction:ltr;margin-top:18px;border-radius:12px;overflow:hidden;border:1px solid rgba(180,146,54,.4);background:#fff;position:relative}
+.preview iframe{border:0;width:1123px;height:794px;transform-origin:0 0;display:block}
+.btns{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.btn2{border:1.5px solid var(--olive);background:#fff;color:var(--olive);border-radius:14px;padding:13px;font:700 16px Plex;cursor:pointer;text-align:center;text-decoration:none}
+.mail{margin-top:16px;padding:12px 14px;border-radius:14px;font-size:14px;background:#F4EFE0;border:1px solid rgba(180,146,54,.4)}
+.mail.m-ok{background:#EEF2E4;border-color:#8A9A5B;color:#33401C}.mail.m-bad{background:#FBEDEA;border-color:#C98B80;color:#6E2A20}.mail.m-pending{color:var(--muted)}.mail b{font-weight:700;word-break:break-all}
+.closed{text-align:center;padding:30px 10px}
+footer{text-align:center;font-size:12.5px;color:var(--muted);margin-top:26px}
+footer a{color:var(--muted)}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+html,body{overflow-x:hidden}
+@media (min-width:600px){.btns{flex-direction:row}.btns>*{flex:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="badge"><img src="assets/assahaba_logo.png" alt="Assahaba Moschee"></div>
+    <div class="lang" role="group" aria-label="Sprache / اللغة"><button type="button" data-l="ar" aria-pressed="true">AR</button><button type="button" data-l="de" aria-pressed="false">DE</button></div>
+    <div class="badge"><img src="assets/bidayah_olive.png" alt="Bidāyah"></div>
+  </div>
+
+  <header class="hero">
+    <div class="course bi"><span class="t-ar" id="cAr"></span><span class="t-de ca" id="cDe"></span><small>WINTERSEMINAR</small></div>
+    <div class="meta bi"><span class="t-ar"><b id="sh"></b><br><span id="pd"></span></span><span class="t-de"><b id="shDe"></b><br><span id="pdDe"></span></span></div>
+    <div class="orn"><i></i><b></b><i></i></div>
+    <h1 class="bi"><span class="t-ar">إصدار شهادة الحضور</span><span class="t-de">Teilnahmebescheinigung erstellen</span></h1>
+    <p class="intro bi"><span class="t-ar">أدخل بياناتك واختر المتون التي حضرتها للحصول على شهادة حضورك.</span><span class="t-de">Gib deine Daten ein und wähle die Lehrtexte aus, an deren Unterricht du teilgenommen hast.</span></p>
+  </header>
+
+  <main>
+  <div id="closedBox" class="card closed" hidden>
+    <div class="bi" style="font-weight:700;font-size:20px"><span class="t-ar" id="clAr"></span><span class="t-de" id="clDe"></span></div>
+  </div>
+
+  <form id="f" class="card" novalidate autocomplete="on">
+    <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="step" id="s1">
+      <div class="lbl"><span class="num">1</span><label class="bi" for="name"><span class="t-ar">الاسم الكامل</span><span class="t-de">Vollständiger Name</span></label></div>
+      <input type="text" id="name" name="name" dir="auto" autocomplete="name" maxlength="120" spellcheck="false">
+      <div class="hint bi"><span class="t-ar">يرجى كتابة اسمك كما ترغب في ظهوره على الشهادة.</span><span class="t-de">Bitte gib deinen Namen so ein, wie er auf der Bescheinigung erscheinen soll.</span></div>
+      <div class="err bi"><span class="t-ar">يرجى كتابة اسمك الكامل.</span><span class="t-de">Bitte gib deinen vollständigen Namen ein.</span></div>
+    </div>
+
+    <div class="step" id="s2">
+      <div class="lbl"><span class="num">2</span><div class="bi"><span class="t-ar">المتون التي حضرتها</span><span class="t-de">Besuchte Lehrtexte</span></div></div>
+      <div class="hint bi" style="margin:-4px 0 12px"><span class="t-ar">يرجى اختيار ما حضرته بالفعل، أمانةً وصدقًا.</span><span class="t-de">Bitte wähle nur die Lehrtexte aus, an deren Unterricht du tatsächlich teilgenommen hast.</span></div>
+      <div class="opts" id="opts"></div>
+      <div class="err bi"><span class="t-ar">يرجى اختيار متن واحد على الأقل.</span><span class="t-de">Bitte wähle mindestens einen Lehrtext aus.</span></div>
+    </div>
+
+    <div class="step" id="s3">
+      <div class="lbl"><span class="num">3</span><label class="bi" for="email"><span class="t-ar">البريد الإلكتروني</span><span class="t-de">E-Mail-Adresse</span></label></div>
+      <input type="email" id="email" name="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="160" placeholder="name@example.com">
+      <div class="hint bi"><span class="t-ar">ستُرسل نسخة من شهادتك إلى بريدك الإلكتروني.</span><span class="t-de">Eine Kopie deiner Bescheinigung wird dir per E-Mail zugesandt.</span></div>
+      <div class="err bi"><span class="t-ar">يرجى إدخال بريد إلكتروني صحيح.</span><span class="t-de">Bitte gib eine gültige E-Mail-Adresse ein.</span></div>
+    </div>
+
+    <div class="step" id="s4">
+      <div class="lbl"><span class="num">4</span><div class="bi"><span class="t-ar">الموافقة</span><span class="t-de">Einwilligung</span></div></div>
+      <label class="consent"><input type="checkbox" id="consent"><span class="bi"><span class="t-ar">أوافق على معالجة بياناتي لإصدار شهادتي.</span><span class="t-de">Ich willige in die Verarbeitung meiner Daten zur Erstellung meiner Bescheinigung ein.</span></span></label>
+      <div class="more" id="more"><button type="button" aria-expanded="false"><span class="bi"><span class="t-ar">التفاصيل</span><span class="t-de">Details</span></span><span class="ch">▾</span></button>
+        <div class="morebody bi"><span class="t-ar">البيانات: الاسم والمتون المختارة، وما يدل عليه ذلك من حضورك دورة علمية دينية. تُستخدم لإنشاء ملف شهادتك فقط، ولا تُحفظ على الخادم. <a href="privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a></span><span class="t-de">Daten: Name und ausgewählte Lehrtexte – einschließlich der daraus hervorgehenden Teilnahme an einem religiösen Seminar. Sie werden nur zur Erstellung deiner Bescheinigung verwendet und nicht auf dem Server gespeichert. <a href="privacy.html" target="_blank" rel="noopener">Datenschutzerklärung</a></span></div></div>
+      <div class="err bi"><span class="t-ar">يرجى الموافقة على معالجة البيانات.</span><span class="t-de">Bitte stimme der Datenverarbeitung zu.</span></div>
+    </div>
+
+    <button class="go" id="go" type="submit" disabled>
+      <svg class="ic" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E3CB86" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><circle cx="12" cy="13" r="2.6"/><path d="m10.6 15.2-1 4 2.4-1.2 2.4 1.2-1-4"/></svg>
+      <span class="bi"><span class="t-ar">إصدار شهادة الحضور</span><small class="t-de">Teilnahmebescheinigung erstellen</small></span>
+    </button>
+
+    <div class="wait" id="wait" aria-live="polite">
+      <div class="spin"></div>
+      <div class="bi" style="font-weight:700"><span class="t-ar">جارٍ إصدار شهادتك…</span><span class="t-de">Deine Bescheinigung wird erstellt …</span></div>
+      <div class="say bi"><span class="t-ar">وأثناء انتظارك ردّد:</span><span class="t-de">Während du wartest, sprich:</span></div>
+      <div class="dh">سبحان الله وبحمده، سبحان الله العظيم</div>
+      <div class="bi" style="font-size:13px;color:var(--muted)"><span class="t-de" style="font-style:italic">Subḥānallāhi wa bi-ḥamdihi, subḥānallāhil-ʿaẓīm</span></div>
+    </div>
+  </form>
+
+  <section id="done" class="card" aria-live="polite">
+    <div class="ok"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#F4EBD3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+    <h2 class="bi" style="text-align:center;font-family:Amiri;font-size:30px;color:var(--olive)"><span class="t-ar">شهادتك جاهزة</span><span class="t-de" style="font-family:Plex;font-size:17px">Deine Bescheinigung ist fertig.</span></h2>
+    <div class="preview" id="pv"><iframe id="cf" title="Bescheinigung" tabindex="-1"></iframe></div>
+    <div class="btns">
+      <button class="go" id="dl" type="button" style="margin-top:0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E3CB86" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span class="bi"><span class="t-ar">تنزيل الشهادة</span><small class="t-de">Bescheinigung herunterladen</small></span></button>
+    </div>
+    <div class="mail bi" id="mail"><span class="t-ar">نسخة المعاينة: لم يُربط إرسال البريد بعد.</span><span class="t-de">Vorschau: Der E-Mail-Versand ist noch nicht verbunden.</span></div>
+    <button class="btn2" type="button" id="again" style="width:100%;margin-top:12px"><span class="bi"><span class="t-ar">إصدار شهادة لشخص آخر</span><span class="t-de">Bescheinigung für eine weitere Person</span></span></button>
+  </section>
+  </main>
+
+  <footer><span id="ft"></span> · <a href="privacy.html" target="_blank" rel="noopener">Datenschutz · الخصوصية</a></footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+const C=window.CONFIG, $=s=>document.querySelector(s);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* header data */
+$('#cAr').textContent=C.course.ar;$('#cDe').textContent='Bidāyah-Winterseminar';$('#shDe').textContent=C.course.sheikhDe;$('#pdDe').textContent=C.course.placeDe+' · '+C.course.datesDe;
+$('#sh').textContent=C.course.sheikhAr;
+$('#pd').textContent=C.course.placeAr+' · '+C.course.datesAr;
+$('#ft').textContent=C.course.ar+' · '+C.course.placeDe;
+
+/* language */
+function setLang(l){document.documentElement.lang=l;document.documentElement.dir=l==='de'?'ltr':'rtl';
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  document.title=l==='de'?'Teilnahmebescheinigung – Bidāyah-Winterseminar':'إصدار شهادة الحضور – دورة بداية الشتوية';store.set('lang',l)}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(store.get('lang')||((navigator.language||'').startsWith('de')?'de':'ar'));
+
+/* issuing window (Europe/Berlin) */
+function berlinNow(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return `${g('year')}-${g('month')}-${g('day')}T${g('hour')==='24'?'00':g('hour')}:${g('minute')}`}
+const now=berlinNow(), I=C.issuing;
+let closed=null;
+if(!I.open) closed=['إصدار الشهادات مغلق حاليًا.','Die Ausstellung der Bescheinigungen ist derzeit geschlossen.'];
+else if(now<I.start) closed=['لم يبدأ إصدار الشهادات بعد.','Die Ausstellung der Bescheinigungen hat noch nicht begonnen.'];
+else if(now>I.end) closed=['انتهت مدة إصدار الشهادات.','Der Zeitraum für die Ausstellung ist beendet.'];
+if(closed&&!/[?&]preview=1/.test(location.search)){$('#f').hidden=true;$('#closedBox').hidden=false;$('#clAr').textContent=closed[0];$('#clDe').textContent=closed[1];}
+
+/* options */
+const ck='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+const opts=$('#opts');
+C.texts.forEach(t=>{
+  const l=document.createElement('label');l.className='opt';l.dataset.id=t.id;
+  let h=`<input type="checkbox" value="${t.id}"><span class="box">${ck}</span><span class="tag bi"><span class="t-ar">${t.tagAr}</span><span class="t-de">${t.tagDe}</span></span><div class="bi keep"><span class="t-de">${t.de}</span><span class="t-ar">${t.ar}</span></div>`;
+  if(t.subAr) h+=`<div class="subt bi"><span class="t-ar">${t.subAr}</span><span class="t-de">${t.subDe}</span></div>`;
+  if(t.chapters&&t.chapters.length){h+=`<div class="acc"><button type="button" aria-expanded="false"><span class="bi"><span class="t-ar">عرض الفصول المشروحة</span><span class="t-de">Behandelte Kapitel anzeigen</span></span><span class="ch">▾</span></button><ul>${t.chapters.map(c=>`<li class="bi"><span class="t-ar">${c.ar}</span><span class="t-de">${c.de}</span></li>`).join('')}</ul></div>`}
+  l.innerHTML=h;opts.appendChild(l);
+});
+opts.addEventListener('click',e=>{const b=e.target.closest('.acc button');if(b){e.preventDefault();e.stopPropagation();const a=b.parentElement;const o=!a.hasAttribute('data-open');a.toggleAttribute('data-open',o);b.setAttribute('aria-expanded',o);}},true);
+opts.addEventListener('change',e=>{const l=e.target.closest('.opt');if(l)l.classList.toggle('on',e.target.checked);check();save()});
+
+document.querySelector('#more button').onclick=function(){const m=this.parentElement,o=!m.hasAttribute('data-open');m.toggleAttribute('data-open',o);this.setAttribute('aria-expanded',o)};
+/* validation */
+const MAIL_ON=!!(C.email&&C.email.enabled);
+if(!MAIL_ON){$('#s3').remove();const n4=document.querySelector('#s4 .num');if(n4)n4.textContent='3';$('#mail').style.display='none'}
+const nameEl=$('#name'),mailEl=$('#email')||{value:'',addEventListener(){}},cons=$('#consent'),go=$('#go');
+const cleanName=v=>v.normalize('NFC').replace(/[\u0000-\u001F\u007F<>{}\[\]\\]/g,'').replace(/\s+/g,' ').trim();
+const validName=v=>{v=cleanName(v);return v.length>=3&&v.length<=120&&/\p{L}/u.test(v)&&(v.match(/\p{L}/gu)||[]).length>=2};
+const validMail=v=>/^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())&&v.trim().length<=160;
+const sel=()=>[...opts.querySelectorAll('input:checked')].map(i=>+i.value).sort((a,b)=>a-b);
+function check(show){
+  const r={s1:validName(nameEl.value),s2:sel().length>0,s3:!MAIL_ON||validMail(mailEl.value),s4:cons.checked};
+  go.disabled=!Object.values(r).every(Boolean);
+  if(show)Object.entries(r).forEach(([k,v])=>{const el=$('#'+k);if(el)el.classList.toggle('show',!v)});
+  else Object.entries(r).forEach(([k,v])=>{const el=$('#'+k);if(v&&el)el.classList.remove('show')});
+  return r;
+}
+nameEl.addEventListener('blur',()=>{if(nameEl.value)$('#s1').classList.toggle('show',!validName(nameEl.value))});
+mailEl.addEventListener('blur',()=>{if(MAIL_ON&&mailEl.value)$('#s3').classList.toggle('show',!validMail(mailEl.value))});
+[nameEl,mailEl,cons].forEach(el=>el.addEventListener('input',()=>{check();save()}));
+cons.addEventListener('change',()=>{check();save()});
+/* keep data (also across language switch / reload) */
+function save(){store.set('form',{n:nameEl.value,m:mailEl.value,t:sel()})}
+const sv=store.get('form');if(sv){nameEl.value=sv.n||'';mailEl.value=sv.m||'';(sv.t||[]).forEach(id=>{const i=opts.querySelector(`input[value="${id}"]`);if(i){i.checked=true;i.closest('.opt').classList.add('on')}})}
+check();
+
+/* submit */
+const API='/api/shahada';
+let busy=false, last=null, pdfUrl=null, token=null, mailBusy=false;
+const L=()=>document.documentElement.lang==='de';
+const bi=(ar,de)=>'<span class="t-ar">'+ar+'</span><span class="t-de">'+de+'</span>';
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mail(html,cls){const m=$('#mail');m.className='mail bi '+(cls||'');m.innerHTML=html}
+const ERR={
+  closed:['إصدار الشهادات غير متاح في هذا الوقت.','Die Ausstellung ist derzeit nicht geöffnet.'],
+  chars:['يحتوي الاسم على حروف لا يدعمها خط الشهادة. اكتبه بالحروف العربية أو اللاتينية.','Der Name enthält Zeichen, die die Schrift der Bescheinigung nicht unterstützt. Bitte arabische oder lateinische Buchstaben verwenden.'],
+  name:['يرجى التحقق من الاسم.','Bitte überprüfe den Namen.'],
+  texts:['يرجى اختيار متن واحد على الأقل.','Bitte wähle mindestens einen Lehrtext.'],
+  email:['يرجى التحقق من البريد الإلكتروني.','Bitte überprüfe die E-Mail-Adresse.'],
+  busy:['الضغط كبير الآن، انتظر لحظة ثم حاول مجدداً.','Gerade ist viel los. Bitte versuche es gleich noch einmal.'],
+  generic:['حدث خطأ، يرجى المحاولة مرة أخرى.','Es ist ein Fehler aufgetreten. Bitte versuche es erneut.']};
+$('#f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(busy)return;
+  const r=check(true); if(!Object.values(r).every(Boolean))return;
+  if($('#f').website.value)return; // honeypot
+  busy=true;go.disabled=true;$('#wait').style.display='block';
+  const data={name:cleanName(nameEl.value),texts:sel(),email:MAIL_ON?mailEl.value.trim():''};
+  last=data;
+  try{
+    let res=null;
+    try{ res=await fetch(API+'/pdf',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...data,consent:true,lang:L()?'de':'ar',website:''})}) }catch(_){ res=null }
+    if(res&&res.ok){
+      if(pdfUrl)URL.revokeObjectURL(pdfUrl);
+      pdfUrl=URL.createObjectURL(await res.blob()); token=res.headers.get('x-mail-token');
+      await renderCert(data); showDone(data); if(MAIL_ON)sendMail();
+    }else if(!res||res.status===404||res.status===405){   // نسخة المعاينة بلا خادم
+      pdfUrl=null; token=null; await renderCert(data); showDone(data);
+      if(MAIL_ON)mail(bi('نسخة المعاينة: لم يُربط إرسال البريد بعد.','Vorschau: Der E-Mail-Versand ist noch nicht verbunden.'));
+    }else{
+      let code='generic'; try{code=(await res.json()).error||code}catch(_){}
+      if(res.status===429||res.status>=500&&code==='generic')code='busy';
+      const m=ERR[code]||ERR.generic; alert(L()?m[1]:m[0]);
+    }
+  }catch(err){ alert(L()?ERR.generic[1]:ERR.generic[0]); }
+  finally{ busy=false;$('#wait').style.display='none';check(); }
+});
+async function sendMail(){
+  if(!token||mailBusy)return; mailBusy=true;
+  mail(bi('جارٍ إرسال نسخة إلى بريدك…','Eine Kopie wird an deine E-Mail-Adresse gesendet …'),'m-pending');
+  let st='error';
+  try{
+    const r=await fetch(API+'/mail',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token})});
+    const j=await r.json().catch(()=>({})); st=j.status||(r.status===429?'limit':'error');
+  }catch(_){st='error'}
+  mailBusy=false;
+  const em='<b dir="ltr">'+esc(last.email)+'</b>';
+  if(st==='sent')mail(bi('✓ أرسلنا نسخة من شهادتك إلى '+em+'. إن لم تجدها فانظر في مجلد الرسائل غير المرغوب فيها.','✓ Eine Kopie wurde an '+em+' gesendet. Falls du sie nicht findest, sieh bitte im Spam-Ordner nach.'),'m-ok');
+  else if(st==='limit')mail(bi('لم نتمكن من إرسال البريد. شهادتك جاهزة هنا، فنزّلها الآن.','Die E-Mail konnte nicht gesendet werden. Deine Bescheinigung ist hier bereit – bitte lade sie jetzt herunter.'),'m-bad');
+  else{ mail(bi('تعذّر إرسال البريد الآن. شهادتك جاهزة هنا، نزّلها الآن، أو أعد محاولة الإرسال.','Die E-Mail konnte gerade nicht gesendet werden. Lade deine Bescheinigung jetzt herunter oder versuche den Versand erneut.')+'<button type="button" class="btn2" id="retry" style="display:block;margin:10px auto 0">'+bi('إعادة إرسال البريد','E-Mail erneut senden')+'</button>','m-bad');
+    $('#retry').onclick=function(){this.disabled=true;setTimeout(sendMail,800)}; }
+}
+function certUrl(d){return 'certificate.html?name='+encodeURIComponent(d.name)+'&t='+d.texts.join(',')}
+function renderCert(d){return new Promise((res,rej)=>{
+  const f=$('#cf');f.onload=()=>{const t0=Date.now();(function w(){try{if(f.contentDocument.body.dataset.ready==='1')return res();}catch(e){return rej(e)}if(Date.now()-t0>15000)return rej(new Error('timeout'));setTimeout(w,60)})()};
+  $('#done').style.display='block';$('#done').style.visibility='hidden';$('#done').style.position='absolute';
+  f.src=certUrl(d);
+})}
+function fit(){const pv=$('#pv'),f=$('#cf');const s=pv.clientWidth/1123;f.style.transform=`scale(${s})`;pv.style.height=(794*s)+'px'}
+function showDone(d){
+  $('#f').style.display='none';const dn=$('#done');dn.style.position='';dn.style.visibility='';dn.style.display='block';fit();
+window.scrollTo({top:0,behavior:'smooth'});
+}
+window.addEventListener('resize',()=>{if($('#done').style.display==='block')fit()});
+$('#dl').onclick=()=>{
+  if(pdfUrl){const a=document.createElement('a');a.href=pdfUrl;a.download=C.fileName;document.body.appendChild(a);a.click();a.remove();return}
+  let w=null;try{w=window.open(certUrl(last)+'&print=1','_blank')}catch(e){}
+  if(!w){$('#mail').style.display='';mail(bi('في نسخة المعاينة لا يعمل التنزيل؛ سيعمل ملف PDF في الموقع النهائي.','In der Vorschau ist der Download deaktiviert; im fertigen Portal wird die PDF heruntergeladen.'))}
+};
+$('#again').onclick=()=>{nameEl.value='';opts.querySelectorAll('input:checked').forEach(i=>{i.checked=false;i.closest('.opt').classList.remove('on')});cons.checked=false;save();check();$('#done').style.display='none';$('#f').style.display='';window.scrollTo({top:0})};
+})();
+</script>
+</body>
+</html>
