@@ -228,6 +228,9 @@ html,body{overflow-x:hidden}
 (function(){
 const C=window.CONFIG, $=s=>document.querySelector(s);
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* بيانات النموذج تُحفظ لهذه الجلسة فقط (لا تبقى على الجهاز لمن يفتح الموقع بعدك) */
+const sess={get(k){try{return JSON.parse(sessionStorage.getItem(k))}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+try{localStorage.removeItem('form')}catch(e){}
 
 /* header data */
 $('#cAr').textContent=C.course.ar;$('#cDe').textContent='Bidāyah-Winterseminar';$('#shDe').textContent=C.course.sheikhDe;$('#pdDe').textContent=C.course.placeDe+' · '+C.course.datesDe;
@@ -289,8 +292,8 @@ mailEl.addEventListener('blur',()=>{if(MAIL_ON&&mailEl.value)$('#s3').classList.
 codeEl.addEventListener('input',()=>{codeBad=false;$('#s5').classList.remove('show');check()});
 cons.addEventListener('change',()=>{check();save()});
 /* keep data (also across language switch / reload) */
-function save(){store.set('form',{n:nameEl.value,m:mailEl.value,t:sel()})}
-const sv=store.get('form');if(sv){nameEl.value=sv.n||'';mailEl.value=sv.m||'';(sv.t||[]).forEach(id=>{const i=opts.querySelector(`input[value="${id}"]`);if(i){i.checked=true;i.closest('.opt').classList.add('on')}})}
+function save(){sess.set('form',{n:nameEl.value,m:mailEl.value,t:sel()})}
+const sv=sess.get('form');if(sv){nameEl.value=sv.n||'';mailEl.value=sv.m||'';(sv.t||[]).forEach(id=>{const i=opts.querySelector(`input[value="${id}"]`);if(i){i.checked=true;i.closest('.opt').classList.add('on')}})}
 check();
 
 /* submit */
@@ -323,7 +326,7 @@ $('#f').addEventListener('submit',async e=>{
     if(res&&res.ok){
       if(pdfUrl)URL.revokeObjectURL(pdfUrl);
       pdfUrl=URL.createObjectURL(await res.blob()); token=res.headers.get('x-mail-token');
-      await renderCert(data); showDone(data); if(MAIL_ON)sendMail();
+      await renderCert(data); showDone(data); sess.del('form'); if(MAIL_ON)sendMail();
     }else if(!res||res.status===404||res.status===405){   // نسخة المعاينة بلا خادم
       pdfUrl=null; token=null; await renderCert(data); showDone(data);
       if(MAIL_ON)mail(bi('نسخة المعاينة: لم يُربط إرسال البريد بعد.','Vorschau: Der E-Mail-Versand ist noch nicht verbunden.'));
